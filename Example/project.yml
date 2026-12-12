@@ -1,0 +1,51 @@
+name: CertificateSample
+options:
+  deploymentTarget:
+    iOS: "15.0"
+packages:
+  Liveness:
+    url: https://github.com/aws-amplify/amplify-ui-swift-liveness
+    exactVersion: 1.6.0
+  Amplify:
+    url: https://github.com/aws-amplify/amplify-swift
+    exactVersion: 2.63.1
+  DatilCertificates:
+    path: ..
+settings:
+  GENERATE_INFOPLIST_FILE: YES
+  SWIFT_VERSION: "5.0"
+  CURRENT_PROJECT_VERSION: 1
+  MARKETING_VERSION: "0.1.0"
+targets:
+  CertificateSample:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.datil.certificates.sample
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      INFOPLIST_KEY_NSCameraUsageDescription: La cámara confirma que eres tú y graba tu declaración.
+      INFOPLIST_KEY_NSMicrophoneUsageDescription: El micrófono graba tu declaración en voz alta.
+      INFOPLIST_KEY_CFBundleDisplayName: Datil Demo
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    dependencies:
+      - package: Liveness
+        product: FaceLiveness
+      - package: Amplify
+        product: AWSPluginsCore
+      - package: DatilCertificates
+  CertificateSampleUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.datil.certificates.sample.uitests
+    dependencies:
+      - target: CertificateSample
+schemes:
+  CertificateSample:
+    build:
+      targets:
+        CertificateSample: all
+    test:
+      targets: [CertificateSampleUITests]
