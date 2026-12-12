@@ -61,7 +61,10 @@ public struct CertificateSaveView: View {
                                     if enabled { accepted.insert(statement.key) } else { accepted.remove(statement.key) }
                                 }
                             )) {
-                                Text(statement.text).certificateText(.subheadline)
+                                Text(statement.text)
+                                    .certificateText(.subheadline)
+                                    .multilineTextAlignment(.leading)
+                                    .fixedSize(horizontal: false, vertical: true)
                             }
                         }
                     }

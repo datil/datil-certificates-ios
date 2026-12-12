@@ -273,7 +273,10 @@ struct RegistryStep: View {
             TextField("Código dactilar", text: $fingerprint).textInputAutocapitalization(.characters)
                 .autocorrectionDisabled().modifier(Field())
             Toggle(isOn: $ruc) {
-                Text("Incluir mi RUC en el certificado").certificateText(.subheadline)
+                Text("Incluir mi RUC en el certificado")
+                    .certificateText(.subheadline)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }

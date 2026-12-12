@@ -319,7 +319,10 @@ public struct CertificateConsentView: View {
             }
             Text("Versión \(document.version)").certificateText(.caption, color: appearance.colors.textTertiary)
             Toggle(isOn: accepted) {
-                Text("Acepto el documento «\(document.title)»").certificateText(.subheadline)
+                Text("Acepto el documento «\(document.title)»")
+                    .certificateText(.subheadline)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .certificateCard()
